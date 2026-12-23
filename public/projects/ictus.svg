@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">
+  <!-- Logo, colours and lanes come from the game's own viewers. Arrows turn green as they reach the hit zone -->
+  <style>
+    .fall { color: #FFFF33; transform: translateY(var(--y)); animation: fall 5s linear infinite; }
+    .hit { color: #33FF66; }
+    @keyframes fall {
+      0% { transform: translateY(-80px); color: #FFFF33; }
+      52.9% { color: #FFFF33; }
+      53% { color: #33FF66; }
+      100% { transform: translateY(920px); color: #33FF66; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fall { animation: none; } }
+  </style>
+  <defs>
+    <path id="arrow" d="M0 -32V26M-22 6L0 28L22 6" fill="none" stroke="currentColor" stroke-width="9"/>
+    <path id="zone" d="M-42 408H-56V492H-42M42 408H56V492H42M-34 450H-14M-10 450H10M14 450H34" fill="none" stroke="#00FF00" stroke-width="6"/>
+  </defs>
+
+  <rect width="1200" height="600" fill="#336699"/>
+  <g><use href="#zone" x="570"/><use href="#zone" x="730"/><use href="#zone" x="890"/><use href="#zone" x="1050"/></g>
+  <g>
+    <g transform="translate(570 0)"><g class="fall" style="--y:250px;animation-delay:0s"><use href="#arrow" transform="rotate(90)"/></g></g>
+    <g transform="translate(890 0)"><g class="fall" style="--y:130px;animation-delay:-0.8s"><use href="#arrow" transform="rotate(0)"/></g></g>
+    <g transform="translate(1050 0)"><g class="fall hit" style="--y:450px;animation-delay:-1.6s"><use href="#arrow" transform="rotate(270)"/></g></g>
+    <g transform="translate(730 0)"><g class="fall" style="--y:330px;animation-delay:-2.9s"><path d="M0 -50V-250" stroke="currentColor" stroke-width="7" stroke-dasharray="20 8"/><use href="#arrow" transform="rotate(180)"/></g></g>
+    <g transform="translate(570 0)"><g class="fall hit" style="--y:560px;animation-delay:-2.4s"><use href="#arrow" transform="rotate(90)"/></g></g>
+    <g transform="translate(890 0)"><g class="fall hit" style="--y:450px;animation-delay:-3.6s"><use href="#arrow" transform="rotate(0)"/></g></g>
+    <g transform="translate(1050 0)"><g class="fall" style="--y:200px;animation-delay:-4.2s"><use href="#arrow" transform="rotate(270)"/></g></g>
+  </g>
+  <!-- Arrows come out from under the score row -->
+  <rect x="420" width="780" height="84" fill="#336699"/>
+  <text x="450" y="58" font-size="30" fill="#fff">SCORE: 1950</text>
+  <g fill="#FF0000"><path transform="translate(1076 48)" d="M0 12L-13 -1A7.5 7.5 0 0 1 0 -9A7.5 7.5 0 0 1 13 -1Z"/><path transform="translate(1116 48)" d="M0 12L-13 -1A7.5 7.5 0 0 1 0 -9A7.5 7.5 0 0 1 13 -1Z"/><path transform="translate(1156 48)" d="M0 12L-13 -1A7.5 7.5 0 0 1 0 -9A7.5 7.5 0 0 1 13 -1Z"/></g>
+
+  <rect width="420" height="600" fill="#2E002E"/>
+  <g fill="none" stroke="#FFD700" stroke-width="2"><rect x="30" y="180" width="360" height="240"/><rect x="37" y="187" width="346" height="226"/></g>
+  <path fill="#FF4500" d="M66 218h18v36h-18zM102 218h18v36h-18zM120 218h18v18h-18zM138 218h18v18h-18zM174 218h18v18h-18zM192 218h18v36h-18zM210 218h18v18h-18zM246 218h18v36h-18zM282 218h18v36h-18zM318 218h18v36h-18zM336 218h18v18h-18zM66 254h18v36h-18zM102 254h18v36h-18zM120 272h18v18h-18zM138 272h18v18h-18zM192 254h18v36h-18zM246 254h18v36h-18zM264 272h18v18h-18zM282 254h18v36h-18zM318 272h18v18h-18zM336 254h18v36h-18z"/>
+  <text x="210" y="340" font-size="26" fill="#FFFF00" text-anchor="middle" xml:space="preserve">&gt;  PLAY  &lt;</text>
+  <text x="210" y="384" font-size="22" fill="#AAAAAA" text-anchor="middle">Quit</text>
+</svg>

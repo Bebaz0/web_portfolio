@@ -22,15 +22,20 @@
         "description": "Criar hábitos como competição multijogador, disponível em iOS e Android.",
         "alt": "Landing page do HabitWar"
       },
+      "minix": {
+        "title": "Minix Boxing",
+        "description": "Jogo de boxe para dois jogadores em MINIX, escrito em C sobre drivers nossos.",
+        "alt": "Jogo Minix Boxing: dois lutadores trocam golpes enquanto caem teclas à esquerda e aparecem bolhas à direita"
+      },
       "portobox": {
         "title": "Porto Box Cup",
         "description": "A plataforma oficial do Porto Box Cup, o maior torneio de boxe do mundo.",
         "alt": "Página inicial do Porto Box Cup"
       },
-      "minix": {
-        "title": "Minix Boxing",
-        "description": "Jogo de boxe para dois jogadores em MINIX, escrito em C sobre drivers nossos.",
-        "alt": "Arte do ecrã inicial do Minix Boxing"
+      "ictus": {
+        "title": "Ictus",
+        "description": "Jogo arcade de precisão em Java, feito a dois. Construído com os padrões State, Observer e Factory Method, e com 69 testes unitários.",
+        "alt": "Ictus: o menu do jogo ao lado da arena, onde as setas caem em quatro zonas de acerto"
       }
     }
   },

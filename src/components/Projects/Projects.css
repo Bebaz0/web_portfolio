@@ -21,7 +21,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: var(--w, 600px);
+    width: var(--w, 760px);
     max-width: 100%;
     height: var(--h, auto);
     overflow: hidden;
@@ -75,7 +75,7 @@
 .projTabs button {
     flex: 1 1 auto;  /* longer names get more room, so none is cut at the default width */
     min-width: 0;
-    padding: 0.5rem 0.4rem;
+    padding: 0.6rem 0.75rem;
     border: 0;
     border-right: 1px solid var(--grid-color);
     margin-bottom: -1px;  /* sits over the bar's bottom line, so the open tab can erase it */
@@ -152,6 +152,11 @@
     object-position: top;
     border: 1px solid var(--grid-color);
     border-radius: 10px;
+}
+
+/* Gameplay is close to 4:3 and needs the bars on top and the key targets below */
+video.projShot {
+    aspect-ratio: 3 / 2;
 }
 
 /* Diagrams must not be cropped */

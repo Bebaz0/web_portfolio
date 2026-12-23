@@ -30,14 +30,21 @@ const PROJECTS = [
         ],
     },
     {
+        id: 'minix',
+        clips: ['boxer-sonic', 'mario-vegeta', 'goku-mario', 'vegeta-boxer'].map((c) => `/projects/minix-${c}.mp4`),
+        stack: ['C', 'MINIX 3', 'Device drivers', 'VBE'],
+        links: [['GitHub', 'https://github.com/Bebaz0/minix-boxing']],
+    },
+    {
         id: 'portobox',
         stack: ['React', 'Supabase', 'Framer Motion', 'i18next'],
         links: [['portoboxcup.com', 'https://portoboxcup.com']],
     },
     {
-        id: 'minix',
-        stack: ['C', 'MINIX 3', 'Device drivers', 'VBE'],
-        links: [['GitHub', 'https://github.com/Bebaz0/minix-boxing']],
+        id: 'ictus',
+        img: '/projects/ictus.svg',
+        stack: ['Java', 'Lanterna', 'JUnit 5', 'Mockito', 'Gradle'],
+        links: [],  // the course repo is private
     },
 ];
 
@@ -45,7 +52,27 @@ const KEY_STEP = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 const GRIPS = ['w', 'e', 's', 'sw', 'se'];
 const MIN_W = 360;
 const MIN_H = 240;
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const imgOf = (p) => p.img ?? `/projects/${p.id}.webp`;
+
+// Plays the clips in random order, never the same one twice in a row
+function ShuffledClips({ clips, poster, label }) {
+    const [clip, setClip] = useState(() => Math.floor(Math.random() * clips.length));
+    const next = () => setClip((c) => (c + 1 + Math.floor(Math.random() * (clips.length - 1))) % clips.length);
+    return (
+        <video
+            className={"projShot"}
+            src={clips[clip]}
+            poster={poster}
+            aria-label={label}
+            autoPlay={!reducedMotion()}
+            preload={"none"}
+            muted
+            playsInline
+            onEnded={next}
+        />
+    );
+}
 
 function Projects() {
     const { t } = useTranslation();
@@ -73,8 +100,7 @@ function Projects() {
     const jumpTo = (e, href, tab) => {
         e.preventDefault();
         flushSync(() => select(PROJECTS.findIndex((p) => p.id === tab)));
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.querySelector(href).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        document.querySelector(href).scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     };
 
     // Drag an edge or corner. The window stays centred, so its width is twice the distance to the pointer
@@ -136,23 +162,28 @@ function Projects() {
                                     className={i === active ? "projPanel is-active" : "projPanel"}
                                 >
                                     <h3>{t(`projects.list.${p.id}.title`)}</h3>
-                                    <img
-                                        className={"projShot"}
-                                        src={imgOf(p)}
-                                        alt={t(`projects.list.${p.id}.alt`)}
-                                        width={1200}
-                                        height={750}
-                                        loading={"lazy"}
-                                    />
+                                    {/* Clips only mount in the open tab, so they do not download before that */}
+                                    {p.clips && i === active ? (
+                                        <ShuffledClips clips={p.clips} poster={imgOf(p)} label={t(`projects.list.${p.id}.alt`)}/>
+                                    ) : (
+                                        <img
+                                            className={"projShot"}
+                                            src={imgOf(p)}
+                                            alt={t(`projects.list.${p.id}.alt`)}
+                                            width={1200}
+                                            height={750}
+                                            loading={"lazy"}
+                                        />
+                                    )}
                                     <p className={"projDesc"}>{t(`projects.list.${p.id}.description`)}</p>
                                     {p.id === 'homelab' && <HomelabStatus/>}
                                     <p className={"projStack"}>{p.stack.join(' · ')}</p>
-                                    <p className={"projLinks"}>
+                                    {p.links.length > 0 && <p className={"projLinks"}>
                                         {p.links.map(([label, href, tab]) => tab
                                             ? <a key={href} href={href} onClick={(e) => jumpTo(e, href, tab)}>{t(label)}</a>
                                             : <a key={href} href={href} target={"_blank"} rel={"noreferrer"}>{label}</a>
                                         )}
-                                    </p>
+                                    </p>}
                                 </div>
                             ))}
                     </div>

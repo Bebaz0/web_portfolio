@@ -22,15 +22,20 @@
         "description": "Habit building as a multiplayer competition, live on iOS and Android.",
         "alt": "HabitWar landing page"
       },
+      "minix": {
+        "title": "Minix Boxing",
+        "description": "Two player boxing game for MINIX, written in C on our own device drivers.",
+        "alt": "Minix Boxing gameplay: two fighters trade punches while key prompts fall on the left and bubbles appear on the right"
+      },
       "portobox": {
         "title": "Porto Box Cup",
         "description": "The official platform of Porto Box Cup, the largest boxing tournament in the world.",
         "alt": "Porto Box Cup homepage"
       },
-      "minix": {
-        "title": "Minix Boxing",
-        "description": "Two player boxing game for MINIX, written in C on our own device drivers.",
-        "alt": "Minix Boxing title screen art"
+      "ictus": {
+        "title": "Ictus",
+        "description": "Arcade timing game in Java, made by two of us. Built around the State, Observer and Factory Method patterns, with 69 unit tests.",
+        "alt": "Ictus: the game menu beside the arena, where arrows fall into four hit zones"
       }
     }
   },
