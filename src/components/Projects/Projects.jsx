@@ -44,7 +44,7 @@ const PROJECTS = [
         id: 'ictus',
         img: '/projects/ictus.svg',
         stack: ['Java', 'Lanterna', 'JUnit 5', 'Mockito', 'Gradle'],
-        links: [],  // the course repo is private
+        links: [['GitHub', 'https://github.com/Bebaz0/ictus']],
     },
 ];
 
@@ -178,12 +178,12 @@ function Projects() {
                                     <p className={"projDesc"}>{t(`projects.list.${p.id}.description`)}</p>
                                     {p.id === 'homelab' && <HomelabStatus/>}
                                     <p className={"projStack"}>{p.stack.join(' · ')}</p>
-                                    {p.links.length > 0 && <p className={"projLinks"}>
+                                    <p className={"projLinks"}>
                                         {p.links.map(([label, href, tab]) => tab
                                             ? <a key={href} href={href} onClick={(e) => jumpTo(e, href, tab)}>{t(label)}</a>
                                             : <a key={href} href={href} target={"_blank"} rel={"noreferrer"}>{label}</a>
                                         )}
-                                    </p>}
+                                    </p>
                                 </div>
                             ))}
                     </div>
